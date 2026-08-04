@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DreamDrive - Car Showroom</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= AUTHENTICATION ================= -->
+
+    <section id="auth-page" class="auth-page">
+
+        <div class="auth-box">
+
+            <div class="auth-logo">
+                <i class="fa-solid fa-car"></i>
+                <h1>DreamDrive</h1>
+            </div>
+
+            <p class="auth-subtitle">
+                Your journey starts here
+            </p>
+
+
+            <!-- LOGIN -->
+
+            <div id="login-section">
+
+                <h2>Welcome Back</h2>
+                <p>Login to continue</p>
+
+                <form id="loginForm">
+
+                    <div class="input-group">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="Email Address"
+                            required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Password"
+                            required>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="auth-btn">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <p id="loginMessage"
+                   class="auth-message">
+                </p>
+
+
+                <p class="switch-auth">
+
+                    Don't have an account?
+
+                    <button
+                        type="button"
+                        id="showSignup">
+
+                        Sign Up
+
+                    </button>
+
+                </p>
+
+            </div>
+
+
+            <!-- SIGN UP -->
+
+            <div id="signup-section"
+                 style="display:none;">
+
+                <h2>Create Account</h2>
+
+                <p>Join DreamDrive today</p>
+
+                <form id="signupForm">
+
+                    <div class="input-group">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="signupName"
+                            placeholder="Full Name"
+                            required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="signupEmail"
+                            placeholder="Email Address"
+                            required>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create Password"
+                            minlength="6"
+                            required>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="auth-btn">
+
+                        Create Account
+
+                    </button>
+
+                </form>
+
+
+                <p id="signupMessage"
+                   class="auth-message">
+                </p>
+
+
+                <p class="switch-auth">
+
+                    Already have an account?
+
+                    <button
+                        type="button"
+                        id="showLogin">
+
+                        Login
+
+                    </button>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MAIN WEBSITE ================= -->
+
+    <div id="main-website"
+         style="display:none;">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-car"></i>
+
+                <h2>DreamDrive</h2>
+
+            </div>
+
+
+            <nav>
+
+                <a href="#home">Home</a>
+
+                <a href="#cars">Cars</a>
+
+                <a href="#variants">Variants</a>
+
+                <a href="#order">Order</a>
+
+                <a href="#contact">Contact</a>
+
+            </nav>
+
+
+            <div class="user-area">
+
+                <i class="fa-solid fa-user"></i>
+
+                <span id="userName">
+                    User
+                </span>
+
+                <button
+                    id="logoutBtn"
+                    class="logout-btn">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= HOME ================= -->
+
+        <section id="home"
+                 class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-small">
+                    PREMIUM CAR SHOWROOM
+                </p>
+
+                <h1>
+                    Find Your
+                    <span>Dream Car</span>
+                </h1>
+
+                <p>
+                    Explore premium cars, choose your
+                    favourite colour and variant,
+                    and place your order with DreamDrive.
+                </p>
+
+                <a href="#cars"
+                   class="hero-btn">
+
+                    Explore Cars
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CARS ================= -->
+
+        <section id="cars"
+                 class="cars-section">
+
+            <div class="section-title">
+
+                <p>OUR COLLECTION</p>
+
+                <h2>Choose Your Car</h2>
+
+                <span>
+                    Select a car to explore colours
+                    and variants.
+                </span>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="carSearch"
+                    placeholder="Search for a car...">
+
+            </div>
+
+
+            <div id="carContainer"
+                 class="car-container">
+
+
+                <!-- BMW -->
+
+                <div class="car-card"
+                     data-car="BMW X5"
+                     onclick="openCar('BMW X5')">
+
+                    <div class="car-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1555215695-3004980ad54e"
+                            alt="BMW X5">
+
+                    </div>
+
+                    <div class="car-info">
+
+                        <p class="car-brand">BMW</p>
+
+                        <h3>BMW X5</h3>
+
+                        <p>
+                            Luxury SUV with premium
+                            comfort and technology.
+                        </p>
+
+                        <h4>
+                            Starting ₹95,00,000
+                        </h4>
+
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); openCar('BMW X5')">
+
+                            View Variants
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MERCEDES -->
+
+                <div class="car-card"
+                     data-car="Mercedes-Benz C-Class"
+                     onclick="openCar('Mercedes-Benz C-Class')">
+
+                    <div class="car-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8"
+                            alt="Mercedes-Benz C-Class">
+
+                    </div>
+
+                    <div class="car-info">
+
+                        <p class="car-brand">
+                            MERCEDES-BENZ
+                        </p>
+
+                        <h3>C-Class</h3>
+
+                        <p>
+                            Elegant sedan with advanced
+                            technology.
+                        </p>
+
+                        <h4>
+                            Starting ₹70,00,000
+                        </h4>
+
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); openCar('Mercedes-Benz C-Class')">
+
+                            View Variants
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PORSCHE -->
+
+                <div class="car-card"
+                     data-car="Porsche 911"
+                     onclick="openCar('Porsche 911')">
+
+                    <div class="car-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70"
+                            alt="Porsche 911">
+
+                    </div>
+
+                    <div class="car-info">
+
+                        <p class="car-brand">PORSCHE</p>
+
+                        <h3>Porsche 911</h3>
+
+                        <p>
+                            High-performance sports car
+                            with iconic design.
+                        </p>
+
+                        <h4>
+                            Starting ₹1,80,00,000
+                        </h4>
+
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); openCar('Porsche 911')">
+
+                            View Variants
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AUDI -->
+
+                <div class="car-card"
+                     data-car="Audi Q7"
+                     onclick="openCar('Audi Q7')">
+
+                    <div class="car-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6"
+                            alt="Audi Q7">
+
+                    </div>
+
+                    <div class="car-info">
+
+                        <p class="car-brand">AUDI</p>
+
+                        <h3>Audi Q7</h3>
+
+                        <p>
+                            Spacious luxury SUV with
+                            sophisticated styling.
+                        </p>
+
+                        <h4>
+                            Starting ₹90,00,000
+                        </h4>
+
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); openCar('Audi Q7')">
+
+                            View Variants
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RANGE ROVER -->
+
+                <div class="car-card"
+                     data-car="Range Rover Sport"
+                     onclick="openCar('Range Rover Sport')">
+
+                    <div class="car-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6"
+                            alt="Range Rover Sport">
+
+                    </div>
+
+                    <div class="car-info">
+
+                        <p class="car-brand">
+                            RANGE ROVER
+                        </p>
+
+                        <h3>Range Rover Sport</h3>
+
+                        <p>
+                            Powerful luxury SUV designed
+                            for every adventure.
+                        </p>
+
+                        <h4>
+                            Starting ₹1,70,00,000
+                        </h4>
+
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); openCar('Range Rover Sport')">
+
+                            View Variants
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TESLA -->
+
+                <div class="car-card"
+                     data-car="Tesla Model S"
+                     onclick="openCar('Tesla Model S')">
+
+                    <div class="car-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1560958089-b8a1929cea89"
+                            alt="Tesla Model S">
+
+                    </div>
+
+                    <div class="car-info">
+
+                        <p class="car-brand">TESLA</p>
+
+                        <h3>Tesla Model S</h3>
+
+                        <p>
+                            Premium electric performance
+                            with advanced technology.
+                        </p>
+
+                        <h4>
+                            Starting ₹1,20,00,000
+                        </h4>
+
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); openCar('Tesla Model S')">
+
+                            View Variants
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= VARIANTS ================= -->
+
+        <section id="variants"
+                 class="variants-section">
+
+            <div class="section-title">
+
+                <p>CUSTOMIZE YOUR CAR</p>
+
+                <h2 id="selectedCarName">
+                    Select a Car
+                </h2>
+
+                <span>
+                    Choose your preferred colour and variant.
+                </span>
+
+            </div>
+
+
+            <div class="variant-container">
+
+
+                <div class="variant-preview">
+
+                    <img
+                        id="variantImage"
+                        src=""
+                        alt="Selected Car">
+
+                </div>
+
+
+                <div class="variant-details">
+
+                    <h3 id="variantCarTitle">
+                        Choose a car
+                    </h3>
+
+
+                    <p>
+                        Select your preferred colour:
+                    </p>
+
+
+                    <div id="colorOptions"
+                         class="color-options">
+                    </div>
+
+
+                    <p class="variant-label">
+                        Available Types:
+                    </p>
+
+
+                    <div id="typeOptions"
+                         class="type-options">
+                    </div>
+
+
+                    <div class="selected-summary">
+
+                        <p>
+                            Selected Car:
+                            <strong id="summaryCar">-</strong>
+                        </p>
+
+                        <p>
+                            Colour:
+                            <strong id="summaryColor">-</strong>
+                        </p>
+
+                        <p>
+                            Type:
+                            <strong id="summaryType">-</strong>
+                        </p>
+
+                        <p>
+                            Price:
+                            <strong id="summaryPrice">-</strong>
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="variantOrderBtn"
+                        class="order-now-btn">
+
+                        Order This Car
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ORDER ================= -->
+
+        <form
+    id="orderForm"
+    class="order-form"
+    action="https://formsubmit.co/jeyaprada5@gmail.com"
+    method="POST"
+>
+
+    <!-- FormSubmit settings -->
+    <input type="hidden" name="_subject" value="New DreamDrive Car Order">
+    <input type="hidden" name="_captcha" value="false">
+
+    <div class="form-group">
+
+        <label for="customerName">
+            Full Name
+        </label>
+
+        <input
+            type="text"
+            id="customerName"
+            name="customerName"
+            placeholder="Enter your full name"
+            required>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="phone">
+            Phone Number
+        </label>
+
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter your phone number"
+            required>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="email">
+            Email Address
+        </label>
+
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required>
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="orderCar">
+            Selected Car
+        </label>
+
+        <input
+            type="text"
+            id="orderCar"
+            name="orderCar"
+            readonly
+            placeholder="Select a car first">
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="orderColor">
+            Selected Colour
+        </label>
+
+        <input
+            type="text"
+            id="orderColor"
+            name="orderColour"
+            readonly
+            placeholder="Select colour">
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="orderType">
+            Selected Type
+        </label>
+
+        <input
+            type="text"
+            id="orderType"
+            name="orderType"
+            readonly
+            placeholder="Select type">
+
+    </div>
+
+
+    <div class="form-group">
+
+        <label for="message">
+            Message
+        </label>
+
+        <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Any additional requirements?"></textarea>
+
+    </div>
+
+
+    <button
+        type="submit"
+        class="submit-btn">
+
+        <i class="fa-solid fa-paper-plane"></i>
+
+        Place Order
+
+    </button>
+
+
+    <p id="orderMessage"
+       class="order-message">
+    </p>
+
+</form>
+
+
+        <!-- ================= CONTACT ================= -->
+
+        <section id="contact"
+                 class="contact-section">
+
+            <div class="section-title">
+
+                <p>GET IN TOUCH</p>
+
+                <h2>Contact DreamDrive</h2>
+
+                <span>
+                    We are here to help you find your dream car.
+                </span>
+
+            </div>
+
+
+            <div class="contact-container">
+
+                <div class="contact-card">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <h3>Phone</h3>
+
+                    <p>
+                        +91 7871485534
+                    </p>
+
+                </div>
+                <div class="contact-card">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <h3>Email</h3>
+
+                    <p>
+                        dreamdrive@example.com
+                    </p>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <h3>Location</h3>
+
+                    <p>
+                        Thoothukudi, Tamil Nadu
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <p>
+                © 2026 DreamDrive. All Rights Reserved.
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- SCRIPT -->
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
